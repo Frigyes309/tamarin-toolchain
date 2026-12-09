@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <collaboration id="Collaboration_1">
+    <participant id="Participant_1" name="Webshop" processRef="Process_1" />
+  </collaboration>
+  <process id="Process_1" isExecutable="false">
+    <startEvent id="Start"></startEvent>
+    <task id="OrderCreated1"></task>
+    <parallelGateway id="Split1"></parallelGateway>
+    <task id="NotifyWarehouse1"></task>
+    <eventBasedGateway id="EBG1"></eventBasedGateway>
+    <intermediateCatchEvent id="message1"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer1"><timerEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="signal1"><signalEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_Notify1"></endEvent>
+    <endEvent id="End_timer1"></endEvent>
+    <endEvent id="End_signal1"></endEvent>
+    <task id="Continue1"></task>
+    <task id="OrderCreated2"></task>
+    <parallelGateway id="Split2"></parallelGateway>
+    <task id="NotifyWarehouse2"></task>
+    <eventBasedGateway id="EBG2"></eventBasedGateway>
+    <intermediateCatchEvent id="message2"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer2"><timerEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="signal2"><signalEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_Notify2"></endEvent>
+    <endEvent id="End_timer2"></endEvent>
+    <endEvent id="End_signal2"></endEvent>
+    <task id="Continue2"></task>
+    <task id="OrderCreated3"></task>
+    <parallelGateway id="Split3"></parallelGateway>
+    <task id="NotifyWarehouse3"></task>
+    <eventBasedGateway id="EBG3"></eventBasedGateway>
+    <intermediateCatchEvent id="message3"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer3"><timerEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="signal3"><signalEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_Notify3"></endEvent>
+    <endEvent id="End_timer3"></endEvent>
+    <endEvent id="End_signal3"></endEvent>
+    <task id="Continue3"></task>
+    <task id="OrderCreated4"></task>
+    <parallelGateway id="Split4"></parallelGateway>
+    <task id="NotifyWarehouse4"></task>
+    <eventBasedGateway id="EBG4"></eventBasedGateway>
+    <intermediateCatchEvent id="message4"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer4"><timerEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="signal4"><signalEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_Notify4"></endEvent>
+    <endEvent id="End_timer4"></endEvent>
+    <endEvent id="End_signal4"></endEvent>
+    <task id="Continue4"></task>
+    <task id="OrderCreated5"></task>
+    <parallelGateway id="Split5"></parallelGateway>
+    <task id="NotifyWarehouse5"></task>
+    <eventBasedGateway id="EBG5"></eventBasedGateway>
+    <intermediateCatchEvent id="message5"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer5"><timerEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="signal5"><signalEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_Notify5"></endEvent>
+    <endEvent id="End_timer5"></endEvent>
+    <endEvent id="End_signal5"></endEvent>
+    <task id="Continue5"></task>
+    <task id="OrderCreated6"></task>
+    <parallelGateway id="Split6"></parallelGateway>
+    <task id="NotifyWarehouse6"></task>
+    <eventBasedGateway id="EBG6"></eventBasedGateway>
+    <intermediateCatchEvent id="message6"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer6"><timerEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="signal6"><signalEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_Notify6"></endEvent>
+    <endEvent id="End_timer6"></endEvent>
+    <endEvent id="End_signal6"></endEvent>
+    <task id="Continue6"></task>
+    <task id="OrderCreated7"></task>
+    <parallelGateway id="Split7"></parallelGateway>
+    <task id="NotifyWarehouse7"></task>
+    <eventBasedGateway id="EBG7"></eventBasedGateway>
+    <intermediateCatchEvent id="message7"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer7"><timerEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="signal7"><signalEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_Notify7"></endEvent>
+    <endEvent id="End_timer7"></endEvent>
+    <endEvent id="End_signal7"></endEvent>
+    <task id="Continue7"></task>
+    <task id="OrderCreated8"></task>
+    <parallelGateway id="Split8"></parallelGateway>
+    <task id="NotifyWarehouse8"></task>
+    <eventBasedGateway id="EBG8"></eventBasedGateway>
+    <intermediateCatchEvent id="message8"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer8"><timerEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="signal8"><signalEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_Notify8"></endEvent>
+    <endEvent id="End_timer8"></endEvent>
+    <endEvent id="End_signal8"></endEvent>
+    <endEvent id="End_message8"></endEvent>
+    <sequenceFlow id="Flow_1" sourceRef="Start" targetRef="OrderCreated1" />
+    <sequenceFlow id="Flow_2" sourceRef="OrderCreated1" targetRef="Split1" />
+    <sequenceFlow id="Flow_3" sourceRef="Split1" targetRef="NotifyWarehouse1" />
+    <sequenceFlow id="Flow_4" sourceRef="Split1" targetRef="EBG1" />
+    <sequenceFlow id="Flow_5" sourceRef="NotifyWarehouse1" targetRef="End_Notify1" />
+    <sequenceFlow id="Flow_6" sourceRef="EBG1" targetRef="message1" />
+    <sequenceFlow id="Flow_7" sourceRef="EBG1" targetRef="timer1" />
+    <sequenceFlow id="Flow_8" sourceRef="EBG1" targetRef="signal1" />
+    <sequenceFlow id="Flow_9" sourceRef="timer1" targetRef="End_timer1" />
+    <sequenceFlow id="Flow_10" sourceRef="signal1" targetRef="End_signal1" />
+    <sequenceFlow id="Flow_11" sourceRef="message1" targetRef="Continue1" />
+    <sequenceFlow id="Flow_12" sourceRef="Continue1" targetRef="OrderCreated2" />
+    <sequenceFlow id="Flow_13" sourceRef="OrderCreated2" targetRef="Split2" />
+    <sequenceFlow id="Flow_14" sourceRef="Split2" targetRef="NotifyWarehouse2" />
+    <sequenceFlow id="Flow_15" sourceRef="Split2" targetRef="EBG2" />
+    <sequenceFlow id="Flow_16" sourceRef="NotifyWarehouse2" targetRef="End_Notify2" />
+    <sequenceFlow id="Flow_17" sourceRef="EBG2" targetRef="message2" />
+    <sequenceFlow id="Flow_18" sourceRef="EBG2" targetRef="timer2" />
+    <sequenceFlow id="Flow_19" sourceRef="EBG2" targetRef="signal2" />
+    <sequenceFlow id="Flow_20" sourceRef="timer2" targetRef="End_timer2" />
+    <sequenceFlow id="Flow_21" sourceRef="signal2" targetRef="End_signal2" />
+    <sequenceFlow id="Flow_22" sourceRef="message2" targetRef="Continue2" />
+    <sequenceFlow id="Flow_23" sourceRef="Continue2" targetRef="OrderCreated3" />
+    <sequenceFlow id="Flow_24" sourceRef="OrderCreated3" targetRef="Split3" />
+    <sequenceFlow id="Flow_25" sourceRef="Split3" targetRef="NotifyWarehouse3" />
+    <sequenceFlow id="Flow_26" sourceRef="Split3" targetRef="EBG3" />
+    <sequenceFlow id="Flow_27" sourceRef="NotifyWarehouse3" targetRef="End_Notify3" />
+    <sequenceFlow id="Flow_28" sourceRef="EBG3" targetRef="message3" />
+    <sequenceFlow id="Flow_29" sourceRef="EBG3" targetRef="timer3" />
+    <sequenceFlow id="Flow_30" sourceRef="EBG3" targetRef="signal3" />
+    <sequenceFlow id="Flow_31" sourceRef="timer3" targetRef="End_timer3" />
+    <sequenceFlow id="Flow_32" sourceRef="signal3" targetRef="End_signal3" />
+    <sequenceFlow id="Flow_33" sourceRef="message3" targetRef="Continue3" />
+    <sequenceFlow id="Flow_34" sourceRef="Continue3" targetRef="OrderCreated4" />
+    <sequenceFlow id="Flow_35" sourceRef="OrderCreated4" targetRef="Split4" />
+    <sequenceFlow id="Flow_36" sourceRef="Split4" targetRef="NotifyWarehouse4" />
+    <sequenceFlow id="Flow_37" sourceRef="Split4" targetRef="EBG4" />
+    <sequenceFlow id="Flow_38" sourceRef="NotifyWarehouse4" targetRef="End_Notify4" />
+    <sequenceFlow id="Flow_39" sourceRef="EBG4" targetRef="message4" />
+    <sequenceFlow id="Flow_40" sourceRef="EBG4" targetRef="timer4" />
+    <sequenceFlow id="Flow_41" sourceRef="EBG4" targetRef="signal4" />
+    <sequenceFlow id="Flow_42" sourceRef="timer4" targetRef="End_timer4" />
+    <sequenceFlow id="Flow_43" sourceRef="signal4" targetRef="End_signal4" />
+    <sequenceFlow id="Flow_44" sourceRef="message4" targetRef="Continue4" />
+    <sequenceFlow id="Flow_45" sourceRef="Continue4" targetRef="OrderCreated5" />
+    <sequenceFlow id="Flow_46" sourceRef="OrderCreated5" targetRef="Split5" />
+    <sequenceFlow id="Flow_47" sourceRef="Split5" targetRef="NotifyWarehouse5" />
+    <sequenceFlow id="Flow_48" sourceRef="Split5" targetRef="EBG5" />
+    <sequenceFlow id="Flow_49" sourceRef="NotifyWarehouse5" targetRef="End_Notify5" />
+    <sequenceFlow id="Flow_50" sourceRef="EBG5" targetRef="message5" />
+    <sequenceFlow id="Flow_51" sourceRef="EBG5" targetRef="timer5" />
+    <sequenceFlow id="Flow_52" sourceRef="EBG5" targetRef="signal5" />
+    <sequenceFlow id="Flow_53" sourceRef="timer5" targetRef="End_timer5" />
+    <sequenceFlow id="Flow_54" sourceRef="signal5" targetRef="End_signal5" />
+    <sequenceFlow id="Flow_55" sourceRef="message5" targetRef="Continue5" />
+    <sequenceFlow id="Flow_56" sourceRef="Continue5" targetRef="OrderCreated6" />
+    <sequenceFlow id="Flow_57" sourceRef="OrderCreated6" targetRef="Split6" />
+    <sequenceFlow id="Flow_58" sourceRef="Split6" targetRef="NotifyWarehouse6" />
+    <sequenceFlow id="Flow_59" sourceRef="Split6" targetRef="EBG6" />
+    <sequenceFlow id="Flow_60" sourceRef="NotifyWarehouse6" targetRef="End_Notify6" />
+    <sequenceFlow id="Flow_61" sourceRef="EBG6" targetRef="message6" />
+    <sequenceFlow id="Flow_62" sourceRef="EBG6" targetRef="timer6" />
+    <sequenceFlow id="Flow_63" sourceRef="EBG6" targetRef="signal6" />
+    <sequenceFlow id="Flow_64" sourceRef="timer6" targetRef="End_timer6" />
+    <sequenceFlow id="Flow_65" sourceRef="signal6" targetRef="End_signal6" />
+    <sequenceFlow id="Flow_66" sourceRef="message6" targetRef="Continue6" />
+    <sequenceFlow id="Flow_67" sourceRef="Continue6" targetRef="OrderCreated7" />
+    <sequenceFlow id="Flow_68" sourceRef="OrderCreated7" targetRef="Split7" />
+    <sequenceFlow id="Flow_69" sourceRef="Split7" targetRef="NotifyWarehouse7" />
+    <sequenceFlow id="Flow_70" sourceRef="Split7" targetRef="EBG7" />
+    <sequenceFlow id="Flow_71" sourceRef="NotifyWarehouse7" targetRef="End_Notify7" />
+    <sequenceFlow id="Flow_72" sourceRef="EBG7" targetRef="message7" />
+    <sequenceFlow id="Flow_73" sourceRef="EBG7" targetRef="timer7" />
+    <sequenceFlow id="Flow_74" sourceRef="EBG7" targetRef="signal7" />
+    <sequenceFlow id="Flow_75" sourceRef="timer7" targetRef="End_timer7" />
+    <sequenceFlow id="Flow_76" sourceRef="signal7" targetRef="End_signal7" />
+    <sequenceFlow id="Flow_77" sourceRef="message7" targetRef="Continue7" />
+    <sequenceFlow id="Flow_78" sourceRef="Continue7" targetRef="OrderCreated8" />
+    <sequenceFlow id="Flow_79" sourceRef="OrderCreated8" targetRef="Split8" />
+    <sequenceFlow id="Flow_80" sourceRef="Split8" targetRef="NotifyWarehouse8" />
+    <sequenceFlow id="Flow_81" sourceRef="Split8" targetRef="EBG8" />
+    <sequenceFlow id="Flow_82" sourceRef="NotifyWarehouse8" targetRef="End_Notify8" />
+    <sequenceFlow id="Flow_83" sourceRef="EBG8" targetRef="message8" />
+    <sequenceFlow id="Flow_84" sourceRef="EBG8" targetRef="timer8" />
+    <sequenceFlow id="Flow_85" sourceRef="EBG8" targetRef="signal8" />
+    <sequenceFlow id="Flow_86" sourceRef="timer8" targetRef="End_timer8" />
+    <sequenceFlow id="Flow_87" sourceRef="signal8" targetRef="End_signal8" />
+    <sequenceFlow id="Flow_88" sourceRef="message8" targetRef="End_message8" />
+  </process>
+</definitions>

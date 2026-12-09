@@ -1,0 +1,23 @@
+# Verification of the Rust core with Verus, then a build of the cli and the
+# parity tests against the Python implementation.
+#
+#   docker build -f rust/Dockerfile.verus -t bpmn2tamarin-verus .     (from the repository root)
+#   docker run --rm bpmn2tamarin-verus
+#
+# VERUS_VERSION must match the `vstd` version in rust/Cargo.toml.
+
+FROM rust:1.93-trixie
+ARG VERUS_VERSION=0.2026.11.22.1ce6a59
+ARG VERUS_TOOLCHAIN=1.100.0
+RUN apt-get update && apt-get install -y --no-install-recommends unzip curl python3 \
+ && rm -rf /var/lib/apt/lists/*
+RUN curl -sL -o /tmp/verus.zip \
+      "https://github.com/verus-lang/verus/releases/download/release/${VERUS_VERSION}/verus-${VERUS_VERSION}-x86-linux.zip" \
+ && unzip -q /tmp/verus.zip -d /opt/verus && rm /tmp/verus.zip \
+ && rustup install ${VERUS_TOOLCHAIN}
+ENV PATH="/opt/verus/verus-x86-linux:${PATH}"
+WORKDIR /work
+COPY rust /work/rust
+COPY python /work/python
+RUN cd rust && cargo build --release
+CMD ["bash", "-c", "cd /work/rust/crates/core && cargo verus verify && cd /work/python && python3 -m unittest discover -s tests"]

@@ -1,0 +1,15 @@
+[package]
+name = "bpmn2tamarin-core"
+description = "Verified core of bpmn2tamarin: subset check and rule construction (Verus)"
+version.workspace = true
+edition.workspace = true
+
+# Only `vstd` is allowed here. Parsing and text output live in the cli crate.
+[dependencies]
+vstd.workspace = true
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_only)'] }

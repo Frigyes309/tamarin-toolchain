@@ -1,0 +1,23 @@
+# Private keys and environment files
+*.pem
+*.key
+id_rsa*
+.env
+.env.*
+!.env.example
+
+# Agent instruction files
+CLAUDE.md
+claude_doc/
+
+# Python
+__pycache__/
+*.pyc
+python/build/
+
+# Rust
+rust/target/
+**/target/
+
+# Tamarin output
+*.proof.spthy

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <collaboration id="Collaboration_1">
+    <participant id="Participant_1" name="Webshop" processRef="Process_1" />
+  </collaboration>
+  <process id="Process_1" isExecutable="false">
+    <startEvent id="Start"></startEvent>
+    <parallelGateway id="Split"></parallelGateway>
+    <task id="Task1"></task>
+    <eventBasedGateway id="EBG1"></eventBasedGateway>
+    <intermediateCatchEvent id="message1"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer1"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message1"></endEvent>
+    <endEvent id="End_timer1"></endEvent>
+    <task id="Task2"></task>
+    <eventBasedGateway id="EBG2"></eventBasedGateway>
+    <intermediateCatchEvent id="message2"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer2"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message2"></endEvent>
+    <endEvent id="End_timer2"></endEvent>
+    <task id="Task3"></task>
+    <eventBasedGateway id="EBG3"></eventBasedGateway>
+    <intermediateCatchEvent id="message3"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer3"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message3"></endEvent>
+    <endEvent id="End_timer3"></endEvent>
+    <task id="Task4"></task>
+    <eventBasedGateway id="EBG4"></eventBasedGateway>
+    <intermediateCatchEvent id="message4"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer4"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message4"></endEvent>
+    <endEvent id="End_timer4"></endEvent>
+    <task id="Task5"></task>
+    <eventBasedGateway id="EBG5"></eventBasedGateway>
+    <intermediateCatchEvent id="message5"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer5"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message5"></endEvent>
+    <endEvent id="End_timer5"></endEvent>
+    <task id="Task6"></task>
+    <eventBasedGateway id="EBG6"></eventBasedGateway>
+    <intermediateCatchEvent id="message6"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer6"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message6"></endEvent>
+    <endEvent id="End_timer6"></endEvent>
+    <task id="Task7"></task>
+    <eventBasedGateway id="EBG7"></eventBasedGateway>
+    <intermediateCatchEvent id="message7"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer7"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message7"></endEvent>
+    <endEvent id="End_timer7"></endEvent>
+    <task id="Task8"></task>
+    <eventBasedGateway id="EBG8"></eventBasedGateway>
+    <intermediateCatchEvent id="message8"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer8"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message8"></endEvent>
+    <endEvent id="End_timer8"></endEvent>
+    <sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Split" />
+    <sequenceFlow id="Flow_2" sourceRef="Split" targetRef="Task1" />
+    <sequenceFlow id="Flow_3" sourceRef="Task1" targetRef="EBG1" />
+    <sequenceFlow id="Flow_4" sourceRef="EBG1" targetRef="message1" />
+    <sequenceFlow id="Flow_5" sourceRef="EBG1" targetRef="timer1" />
+    <sequenceFlow id="Flow_6" sourceRef="message1" targetRef="End_message1" />
+    <sequenceFlow id="Flow_7" sourceRef="timer1" targetRef="End_timer1" />
+    <sequenceFlow id="Flow_8" sourceRef="Split" targetRef="Task2" />
+    <sequenceFlow id="Flow_9" sourceRef="Task2" targetRef="EBG2" />
+    <sequenceFlow id="Flow_10" sourceRef="EBG2" targetRef="message2" />
+    <sequenceFlow id="Flow_11" sourceRef="EBG2" targetRef="timer2" />
+    <sequenceFlow id="Flow_12" sourceRef="message2" targetRef="End_message2" />
+    <sequenceFlow id="Flow_13" sourceRef="timer2" targetRef="End_timer2" />
+    <sequenceFlow id="Flow_14" sourceRef="Split" targetRef="Task3" />
+    <sequenceFlow id="Flow_15" sourceRef="Task3" targetRef="EBG3" />
+    <sequenceFlow id="Flow_16" sourceRef="EBG3" targetRef="message3" />
+    <sequenceFlow id="Flow_17" sourceRef="EBG3" targetRef="timer3" />
+    <sequenceFlow id="Flow_18" sourceRef="message3" targetRef="End_message3" />
+    <sequenceFlow id="Flow_19" sourceRef="timer3" targetRef="End_timer3" />
+    <sequenceFlow id="Flow_20" sourceRef="Split" targetRef="Task4" />
+    <sequenceFlow id="Flow_21" sourceRef="Task4" targetRef="EBG4" />
+    <sequenceFlow id="Flow_22" sourceRef="EBG4" targetRef="message4" />
+    <sequenceFlow id="Flow_23" sourceRef="EBG4" targetRef="timer4" />
+    <sequenceFlow id="Flow_24" sourceRef="message4" targetRef="End_message4" />
+    <sequenceFlow id="Flow_25" sourceRef="timer4" targetRef="End_timer4" />
+    <sequenceFlow id="Flow_26" sourceRef="Split" targetRef="Task5" />
+    <sequenceFlow id="Flow_27" sourceRef="Task5" targetRef="EBG5" />
+    <sequenceFlow id="Flow_28" sourceRef="EBG5" targetRef="message5" />
+    <sequenceFlow id="Flow_29" sourceRef="EBG5" targetRef="timer5" />
+    <sequenceFlow id="Flow_30" sourceRef="message5" targetRef="End_message5" />
+    <sequenceFlow id="Flow_31" sourceRef="timer5" targetRef="End_timer5" />
+    <sequenceFlow id="Flow_32" sourceRef="Split" targetRef="Task6" />
+    <sequenceFlow id="Flow_33" sourceRef="Task6" targetRef="EBG6" />
+    <sequenceFlow id="Flow_34" sourceRef="EBG6" targetRef="message6" />
+    <sequenceFlow id="Flow_35" sourceRef="EBG6" targetRef="timer6" />
+    <sequenceFlow id="Flow_36" sourceRef="message6" targetRef="End_message6" />
+    <sequenceFlow id="Flow_37" sourceRef="timer6" targetRef="End_timer6" />
+    <sequenceFlow id="Flow_38" sourceRef="Split" targetRef="Task7" />
+    <sequenceFlow id="Flow_39" sourceRef="Task7" targetRef="EBG7" />
+    <sequenceFlow id="Flow_40" sourceRef="EBG7" targetRef="message7" />
+    <sequenceFlow id="Flow_41" sourceRef="EBG7" targetRef="timer7" />
+    <sequenceFlow id="Flow_42" sourceRef="message7" targetRef="End_message7" />
+    <sequenceFlow id="Flow_43" sourceRef="timer7" targetRef="End_timer7" />
+    <sequenceFlow id="Flow_44" sourceRef="Split" targetRef="Task8" />
+    <sequenceFlow id="Flow_45" sourceRef="Task8" targetRef="EBG8" />
+    <sequenceFlow id="Flow_46" sourceRef="EBG8" targetRef="message8" />
+    <sequenceFlow id="Flow_47" sourceRef="EBG8" targetRef="timer8" />
+    <sequenceFlow id="Flow_48" sourceRef="message8" targetRef="End_message8" />
+    <sequenceFlow id="Flow_49" sourceRef="timer8" targetRef="End_timer8" />
+  </process>
+</definitions>

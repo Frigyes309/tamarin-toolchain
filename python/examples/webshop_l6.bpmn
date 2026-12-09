@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <collaboration id="Collaboration_1">
+    <participant id="Participant_1" name="Webshop" processRef="Process_1" />
+  </collaboration>
+  <process id="Process_1" isExecutable="false">
+    <startEvent id="Start"></startEvent>
+    <task id="OrderCreated" name="Order created"></task>
+    <parallelGateway id="Split"></parallelGateway>
+    <task id="NotifyWarehouse" name="Notify warehouse"></task>
+    <endEvent id="End_Notify"></endEvent>
+    <eventBasedGateway id="EBG"></eventBasedGateway>
+    <intermediateCatchEvent id="message" name="Payment details updated"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer" name="One hour"><timerEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="signal" name="Payment cancelled"><signalEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message"></endEvent>
+    <endEvent id="End_timer"></endEvent>
+    <endEvent id="End_signal"></endEvent>
+    <sequenceFlow id="Flow_1" sourceRef="EBG" targetRef="message" />
+    <sequenceFlow id="Flow_2" sourceRef="message" targetRef="End_message" />
+    <sequenceFlow id="Flow_3" sourceRef="EBG" targetRef="timer" />
+    <sequenceFlow id="Flow_4" sourceRef="timer" targetRef="End_timer" />
+    <sequenceFlow id="Flow_5" sourceRef="EBG" targetRef="signal" />
+    <sequenceFlow id="Flow_6" sourceRef="signal" targetRef="End_signal" />
+    <sequenceFlow id="Flow_7" sourceRef="Start" targetRef="OrderCreated" />
+    <sequenceFlow id="Flow_8" sourceRef="OrderCreated" targetRef="Split" />
+    <sequenceFlow id="Flow_9" sourceRef="Split" targetRef="NotifyWarehouse" />
+    <sequenceFlow id="Flow_10" sourceRef="Split" targetRef="EBG" />
+    <sequenceFlow id="Flow_11" sourceRef="NotifyWarehouse" targetRef="End_Notify" />
+  </process>
+</definitions>

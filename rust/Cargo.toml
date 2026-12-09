@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+# Verus standard library. The version must match the installed Verus release
+# (0.2026.11.22.1ce6a59). Plain `cargo build` erases the verification code.
+vstd = "=0.0.0-2026-11-22-0344"
+bpmn2tamarin-core = { path = "crates/core" }
+roxmltree = "0.20"

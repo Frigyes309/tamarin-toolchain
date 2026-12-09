@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <collaboration id="Collaboration_1">
+    <participant id="Participant_1" name="Webshop" processRef="Process_1" />
+  </collaboration>
+  <process id="Process_1" isExecutable="false">
+    <startEvent id="Start"></startEvent>
+    <task id="Task1"></task>
+    <eventBasedGateway id="EBG1"></eventBasedGateway>
+    <intermediateCatchEvent id="message1"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer1"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message1"></endEvent>
+    <endEvent id="End_timer1"></endEvent>
+    <sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Task1" />
+    <sequenceFlow id="Flow_2" sourceRef="Task1" targetRef="EBG1" />
+    <sequenceFlow id="Flow_3" sourceRef="EBG1" targetRef="message1" />
+    <sequenceFlow id="Flow_4" sourceRef="EBG1" targetRef="timer1" />
+    <sequenceFlow id="Flow_5" sourceRef="message1" targetRef="End_message1" />
+    <sequenceFlow id="Flow_6" sourceRef="timer1" targetRef="End_timer1" />
+  </process>
+</definitions>

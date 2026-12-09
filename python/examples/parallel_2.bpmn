@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn">
+  <collaboration id="Collaboration_1">
+    <participant id="Participant_1" name="Webshop" processRef="Process_1" />
+  </collaboration>
+  <process id="Process_1" isExecutable="false">
+    <startEvent id="Start"></startEvent>
+    <parallelGateway id="Split"></parallelGateway>
+    <task id="Task1"></task>
+    <eventBasedGateway id="EBG1"></eventBasedGateway>
+    <intermediateCatchEvent id="message1"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer1"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message1"></endEvent>
+    <endEvent id="End_timer1"></endEvent>
+    <task id="Task2"></task>
+    <eventBasedGateway id="EBG2"></eventBasedGateway>
+    <intermediateCatchEvent id="message2"><messageEventDefinition /></intermediateCatchEvent>
+    <intermediateCatchEvent id="timer2"><timerEventDefinition /></intermediateCatchEvent>
+    <endEvent id="End_message2"></endEvent>
+    <endEvent id="End_timer2"></endEvent>
+    <sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Split" />
+    <sequenceFlow id="Flow_2" sourceRef="Split" targetRef="Task1" />
+    <sequenceFlow id="Flow_3" sourceRef="Task1" targetRef="EBG1" />
+    <sequenceFlow id="Flow_4" sourceRef="EBG1" targetRef="message1" />
+    <sequenceFlow id="Flow_5" sourceRef="EBG1" targetRef="timer1" />
+    <sequenceFlow id="Flow_6" sourceRef="message1" targetRef="End_message1" />
+    <sequenceFlow id="Flow_7" sourceRef="timer1" targetRef="End_timer1" />
+    <sequenceFlow id="Flow_8" sourceRef="Split" targetRef="Task2" />
+    <sequenceFlow id="Flow_9" sourceRef="Task2" targetRef="EBG2" />
+    <sequenceFlow id="Flow_10" sourceRef="EBG2" targetRef="message2" />
+    <sequenceFlow id="Flow_11" sourceRef="EBG2" targetRef="timer2" />
+    <sequenceFlow id="Flow_12" sourceRef="message2" targetRef="End_message2" />
+    <sequenceFlow id="Flow_13" sourceRef="timer2" targetRef="End_timer2" />
+  </process>
+</definitions>

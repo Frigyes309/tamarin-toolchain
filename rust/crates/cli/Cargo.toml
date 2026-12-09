@@ -1,0 +1,13 @@
+[package]
+name = "bpmn2tamarin"
+description = "Translates BPMN 2.0 collaborations into Tamarin theories of layer 6 (shell around the verified core)"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "bpmn2tamarin"
+path = "src/main.rs"
+
+[dependencies]
+bpmn2tamarin-core.workspace = true
+roxmltree.workspace = true

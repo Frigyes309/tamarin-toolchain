@@ -1,0 +1,4 @@
+rust/target/
+python/build/
+**/__pycache__/
+claude_doc/
