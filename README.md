@@ -80,23 +80,23 @@ The last property is the translation-side counterpart of the Tamarin lemma `gate
 
 ## Results
 
-All lemmas of the base models are verified and the negative control finds its attack in every model, as expected. Run with `python/scripts/verify.py` in Docker (Tamarin 1.12.0, Maude 3.5.1) on an Intel Core i9-13900HX, one run per model, wall time including the start of the container. Choices are exclusive splits and event-based gateways.
+All lemmas of the base models are verified and the negative control finds its attack in every model, as expected. Times are the means of three hyperfine runs in Docker (Tamarin 1.12.0, Maude 3.5.1) on an Intel Core i9-13900HX, without the start of the container. [`benchmark.md`](benchmark.md) gives the setup, the standard deviations, the proof steps and how to reproduce them. Choices are exclusive splits and event-based gateways.
 
 | Model | Pools | Flow nodes | Choices | Lemmas | Base model | `-D=SEPARATE_SLOTS` |
 |---|---:|---:|---:|---:|---|---|
-| `webshop_l6` | 1 | 12 | 1 | 12 | all verified, 1.6 s | `gateway_exclusivity` falsified, 2.1 s |
-| `webshop_figure` | 2 | 24 | 2 | 16 | all verified, 5.9 s | `gateway_exclusivity` and `one_token_per_node` falsified, 5.2 s |
-| `webshop_collaboration` | 3 | 34 | 4 | 21 | all verified, 5.4 s | `gateway_exclusivity` and `one_token_per_node` falsified, 6.0 s |
-| `sequential_1` | 1 | 12 | 1 | 12 | all verified, 1.5 s | `gateway_exclusivity` falsified, 2.0 s |
-| `sequential_2` | 1 | 23 | 2 | 18 | all verified, 3.1 s | `gateway_exclusivity` falsified, 5.0 s |
-| `sequential_3` | 1 | 34 | 3 | 24 | all verified, 5.5 s | `gateway_exclusivity` falsified, 11.2 s |
-| `sequential_4` | 1 | 45 | 4 | 30 | all verified, 11.5 s | `gateway_exclusivity` falsified, 35.4 s |
-| `sequential_8` | 1 | 89 | 8 | 54 | all verified, 69.1 s | `gateway_exclusivity` falsified, 466.6 s |
-| `parallel_1` | 1 | 7 | 1 | 9 | all verified, 1.1 s | `gateway_exclusivity` falsified, 1.5 s |
-| `parallel_2` | 1 | 14 | 2 | 13 | all verified, 1.9 s | `gateway_exclusivity` falsified, 2.0 s |
-| `parallel_4` | 1 | 26 | 4 | 21 | all verified, 2.9 s | `gateway_exclusivity` falsified, 3.9 s |
-| `parallel_8` | 1 | 50 | 8 | 37 | all verified, 7.4 s | `gateway_exclusivity` falsified, 7.2 s |
-| `parallel_16` | 1 | 98 | 16 | 69 | all verified, 17.2 s | `gateway_exclusivity` falsified, 18.7 s |
+| `webshop_l6` | 1 | 12 | 1 | 12 | all verified, 0.8 s | `gateway_exclusivity` falsified, 1.0 s |
+| `webshop_figure` | 2 | 24 | 2 | 16 | all verified, 3.0 s | `gateway_exclusivity` and `one_token_per_node` falsified, 2.9 s |
+| `webshop_collaboration` | 3 | 34 | 4 | 21 | all verified, 4.1 s | `gateway_exclusivity` and `one_token_per_node` falsified, 3.5 s |
+| `sequential_1` | 1 | 12 | 1 | 12 | all verified, 0.9 s | `gateway_exclusivity` falsified, 1.4 s |
+| `sequential_2` | 1 | 23 | 2 | 18 | all verified, 3.8 s | `gateway_exclusivity` falsified, 3.8 s |
+| `sequential_3` | 1 | 34 | 3 | 24 | all verified, 5.7 s | `gateway_exclusivity` falsified, 9.8 s |
+| `sequential_4` | 1 | 45 | 4 | 30 | all verified, 10.9 s | `gateway_exclusivity` falsified, 24.1 s |
+| `sequential_8` | 1 | 89 | 8 | 54 | all verified, 71.9 s | `gateway_exclusivity` falsified, 442.8 s |
+| `parallel_1` | 1 | 7 | 1 | 9 | all verified, 0.5 s | `gateway_exclusivity` falsified, 0.6 s |
+| `parallel_2` | 1 | 14 | 2 | 13 | all verified, 1.1 s | `gateway_exclusivity` falsified, 1.1 s |
+| `parallel_4` | 1 | 26 | 4 | 21 | all verified, 2.2 s | `gateway_exclusivity` falsified, 2.6 s |
+| `parallel_8` | 1 | 50 | 8 | 37 | all verified, 7.0 s | `gateway_exclusivity` falsified, 6.7 s |
+| `parallel_16` | 1 | 98 | 16 | 69 | all verified, 23.2 s | `gateway_exclusivity` falsified, 24.9 s |
 
 In the webshop collaboration the control also breaks `one_token_per_node`, because the two alternatives that now both fire meet again at an exclusive merge, which then fires twice. This is the fallback attack of the thesis, seen from the process. The generated theories use a different encoding than the hand-written benchmark theories of the thesis (a constant per node instead of a fresh identifier per node and instance, tokens on flows instead of on nodes), and they are proven much faster at the same size.
 
